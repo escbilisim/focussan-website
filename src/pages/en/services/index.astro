@@ -5,16 +5,16 @@ import CTASection from '../../../components/CTASection.astro';
 
 <Layout
   title="Services · Focussan"
-  description="Three main service lines: industrial powder coating up to 8 metres, VESA-standard TV mounting bracket manufacturing, and contract assembly + packaging."
+  description="Four main service lines: industrial powder coating, VESA TV mount manufacturing, antenna and satellite systems, and contract assembly."
   locale="en"
   ogImage="/og/services.png"
 >
   <section class="hero section">
     <div class="container container--narrow">
       <p class="hero__eyebrow">SERVICES</p>
-      <h1>Three Main Lines of Business</h1>
+      <h1>Four Main Lines of Business</h1>
       <p class="lead">
-        Same facility, same quality standard, three complementary operations running side by side: industrial powder coating, our own TV mounting bracket production, and contract assembly for customer products.
+        Same facility, same quality standard, four complementary operations running side by side: industrial powder coating, our own TV mounting bracket production, satellite and antenna systems, and contract assembly for customer products.
       </p>
     </div>
   </section>
@@ -66,6 +66,20 @@ import CTASection from '../../../components/CTASection.astro';
           </ul>
           <span class="service-card__action">View details →</span>
         </a>
+        <a href="/en/services/satellite-systems" class="service-card">
+          <p class="service-card__tag">SERVICE 4</p>
+          <h2>Antenna &amp; Satellite Systems</h2>
+          <p>
+            Manufacturing of offset satellite dishes, their mounting feet, LNB multipliers and various component parts.
+          </p>
+          <ul>
+            <li>Offset satellite dishes</li>
+            <li>Dish mounting feet</li>
+            <li>LNB multipliers</li>
+            <li>In-house cutting, spinning and bending dies</li>
+          </ul>
+          <span class="service-card__action">View details →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -82,7 +96,6 @@ import CTASection from '../../../components/CTASection.astro';
   .hero__eyebrow { color: var(--c-accent-dark); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.16em; margin: 0 0 var(--s-3); }
   .services-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-4); }
   @media (min-width: 700px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
   .service-card { background: var(--c-white); border: 1px solid var(--c-border); border-radius: var(--r-card); padding: var(--s-5); text-decoration: none; color: var(--c-text); display: flex; flex-direction: column; gap: var(--s-3); transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast); }
   .service-card:hover { border-color: var(--c-accent); box-shadow: var(--sh-mid); transform: translateY(-2px); }
   .service-card__tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; color: var(--c-accent-dark); margin: 0; text-transform: uppercase; }

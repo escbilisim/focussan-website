@@ -32,8 +32,8 @@ const PAGES = [
   },
   { slug: 'hakkimizda', eyebrow: 'HAKKIMIZDA', title: 'Focussan Metal Sanayi · Arnavutköy DESB OSB' },
   { slug: 'about', eyebrow: 'ABOUT', title: 'Focussan Metal Manufacturing · Istanbul DESB OSB' },
-  { slug: 'hizmetler', eyebrow: 'HİZMETLER', title: '3 Hizmet Kolu · Toz Boya, TV Askı, Fason Montaj' },
-  { slug: 'services', eyebrow: 'SERVICES', title: 'Three Lines · Powder Coating, TV Mounts, Assembly' },
+  { slug: 'hizmetler', eyebrow: 'HİZMETLER', title: '4 İş Kolu · Toz Boya, TV Askı, Anten, Montaj' },
+  { slug: 'services', eyebrow: 'SERVICES', title: 'Four Lines · Coating, TV Mounts, Antennas, Assembly' },
   { slug: 'statik-toz-boya', eyebrow: 'STATİK TOZ BOYA', title: '8 metreye kadar parça · RAL palet · 2-5 gün' },
   { slug: 'powder-coating', eyebrow: 'POWDER COATING', title: 'Up to 8 metres · Full RAL · 2-5 day turnaround' },
   { slug: 'tv-aski-aparati', eyebrow: 'VESA TV ASKI APARATI', title: 'Galvaniz çelik · Matt siyah · 4 ürün ailesi' },
@@ -44,8 +44,6 @@ const PAGES = [
   { slug: 'contact', eyebrow: 'CONTACT', title: '+90 212 873 07 34 · WhatsApp: +90 538 684 7373' },
   { slug: 'sss', eyebrow: 'SIKÇA SORULAN SORULAR', title: 'Toz boya, fiyatlandırma, teslim süresi' },
   { slug: 'faq', eyebrow: 'FREQUENTLY ASKED QUESTIONS', title: 'Powder coating, pricing, lead times' },
-  { slug: 'galeri', eyebrow: 'GALERİ', title: 'Üretimden fotoğraflar ve videolar' },
-  { slug: 'gallery', eyebrow: 'GALLERY', title: 'Photos and videos from our facility' },
 ];
 
 function buildTree(eyebrow, title) {

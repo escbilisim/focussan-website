@@ -14,43 +14,30 @@ import CTASection from '../../components/CTASection.astro';
       <p class="hero__eyebrow">ABOUT</p>
       <h1>Focussan Metal Manufacturing</h1>
       <p class="lead">
-        Domestic manufacturer based at DESB Organised Industrial Zone in Arnavutköy, Istanbul. Industrial electrostatic powder coating, VESA-standard TV mounting bracket production, and contract assembly + packaging on a shared facility.
+        Domestic manufacturer based at DESB Organised Industrial Zone in Arnavutköy, Istanbul. Industrial electrostatic powder coating, VESA-standard TV mounting bracket production, antenna and satellite systems, and contract assembly + packaging on a shared facility.
       </p>
-    </div>
-  </section>
-
-  <section class="team-photo">
-    <div class="container">
-      <figure>
-        <picture>
-          <source
-            type="image/webp"
-            srcset="/images/team-800.webp 800w, /images/team-1600.webp 1600w"
-            sizes="(min-width: 940px) 900px, 100vw"
-          />
-          <img
-            src="/images/team-1600.jpg"
-            srcset="/images/team-800.jpg 800w, /images/team-1600.jpg 1600w"
-            sizes="(min-width: 940px) 900px, 100vw"
-            width="1600"
-            height="936"
-            alt="The Focussan team in front of the DESB OSB facility, Arnavutköy"
-            loading="eager"
-            decoding="async"
-          />
-        </picture>
-        <figcaption>The Focussan team · DESB OSB facility, Arnavutköy</figcaption>
-      </figure>
     </div>
   </section>
 
   <section class="section about-intro">
     <div class="container container--narrow">
       <p>
-        We run three main lines of business: <strong>powder coating</strong>, <strong>VESA TV mount manufacturing</strong>, and <strong>contract assembly</strong>. The first serves industrial customers with coating capacity for parts up to 8 metres. The second produces matte black VESA-compliant brackets on galvanised steel using our own coating line. The third combines parts we coat with components our customers supply, runs quality control, and packages the finished product ready to ship. Three operations, one facility, one quality standard.
+        We operate in four main lines of business: <strong>electrostatic powder coating</strong>, <strong>VESA TV mount manufacturing</strong>, <strong>antenna and satellite systems</strong>, and <strong>contract assembly</strong>.
       </p>
       <p>
-        Our DESB OSB location offers two advantages: proximity to Istanbul Airport and the TEM motorway means <strong>fast dispatch</strong>, and being inside one of Turkey's largest organised industrial zones means a <strong>short supply chain</strong>.
+        In powder coating, we provide our industrial customers with electrostatic powder coating for parts up to 8 metres.
+      </p>
+      <p>
+        In antenna and satellite systems, we manufacture offset satellite dishes, their mounting feet, LNB multipliers and various component parts. As part of our production processes, we also make our own cutting, spinning and bending dies, and develop our product and die designs with our in-house technical capabilities.
+      </p>
+      <p>
+        On our contract assembly line, we combine components supplied by our customers with parts we manufacture, complete assembly, quality control and packaging, and deliver finished products ready for shipment.
+      </p>
+      <p>
+        We run all four activities in the same facility, with shared quality standards and an integrated approach to production. This lets us combine efficiency, quality control and operational coordination.
+      </p>
+      <p>
+        Our location in DESB Organised Industrial Zone, close to Istanbul Airport and the TEM motorway, offers significant advantages for logistics and dispatch. Operating in one of Turkey’s largest organised industrial zones also gives us access to a strong supply network and faster procurement.
       </p>
     </div>
   </section>
@@ -121,10 +108,6 @@ import CTASection from '../../components/CTASection.astro';
   .hero__eyebrow { color: var(--c-accent-dark); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.16em; margin: 0 0 var(--s-3); }
   .section--cream { background: var(--c-white); border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); }
   .about-intro p { font-size: 1.05rem; }
-  .team-photo { padding: 0 0 var(--s-5); }
-  .team-photo figure { margin: 0 auto; max-width: 900px; }
-  .team-photo picture, .team-photo img { display: block; width: 100%; height: auto; border-radius: var(--r-card); overflow: hidden; }
-  .team-photo figcaption { margin-top: 0.3rem; font-size: 0.85rem; color: var(--c-text-muted); text-align: center; }
   .values__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s-4); margin-top: var(--s-4); }
   .values__grid article { background: var(--c-cream); padding: var(--s-4); border-radius: var(--r-card); border-top: 3px solid var(--c-accent); }
   .values__grid h3 { font-size: 1.1rem; margin: 0 0 var(--s-2); }

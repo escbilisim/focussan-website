@@ -8,13 +8,21 @@ interface Props {
 
 const { locale, currentPath } = Astro.props;
 const t = T[locale];
+const cleanPath = currentPath.replace(/\.html$/, '').replace(/^\/index$/, '/');
 const r = getRoutes(locale);
 
 const navItems = [
   { href: r.home, label: t.nav.home },
-  { href: r.about, label: t.nav.about },
+  {
+    label: t.nav.corporate,
+    children: [
+      { href: r.about, label: t.nav.about },
+      { href: r.hr, label: t.nav.hr },
+      { href: r.customers, label: t.nav.customers },
+    ],
+  },
   { href: r.services, label: t.nav.services },
-  { href: r.gallery, label: t.nav.gallery },
+  { href: r.products, label: t.nav.products },
   { href: r.faq, label: t.nav.faq },
   { href: r.contact, label: t.nav.contact },
 ];
@@ -37,11 +45,26 @@ const langLabel = locale === 'tr' ? 'EN' : 'TR';
 
     <nav id="site-nav" class="site-header__nav" aria-label={locale === 'tr' ? 'Ana navigasyon' : 'Main navigation'}>
       <ul>
-        {navItems.map(({ href, label }) => (
-          <li>
-            <a href={href} class:list={['site-header__nav-link', { 'is-active': currentPath === href }]}>{label}</a>
-          </li>
-        ))}
+        {navItems.map(({ href, label, children }) =>
+          children ? (
+            <li class="site-header__group">
+              <button type="button" class:list={['site-header__nav-link', 'site-header__group-btn', { 'is-active': children.some((c) => c.href === cleanPath) }]}>
+                {label} <span aria-hidden="true">▾</span>
+              </button>
+              <ul class="site-header__sub">
+                {children.map((c) => (
+                  <li>
+                    <a href={c.href} class:list={['site-header__nav-link', { 'is-active': cleanPath === c.href }]}>{c.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li>
+              <a href={href} class:list={['site-header__nav-link', { 'is-active': cleanPath === href }]}>{label}</a>
+            </li>
+          )
+        )}
       </ul>
       <a href={CONTACT.whatsappHref} class="btn btn--primary site-header__nav-cta" target="_blank" rel="noopener">{t.cta.getQuote}</a>
     </nav>
@@ -145,6 +168,22 @@ const langLabel = locale === 'tr' ? 'EN' : 'TR';
     color: var(--c-accent-dark);
   }
 
+  .site-header__group-btn {
+    width: 100%;
+    background: none;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  /* Mobile: submenu is always listed, indented under its heading */
+  .site-header__nav .site-header__sub {
+    padding-left: var(--s-4);
+  }
+
   .site-header__nav-cta {
     display: block;
     text-align: center;
@@ -228,6 +267,34 @@ const langLabel = locale === 'tr' ? 'EN' : 'TR';
     .site-header__nav ul {
       flex-direction: row;
       gap: var(--s-4);
+    }
+    .site-header__group {
+      position: relative;
+    }
+    .site-header__group-btn {
+      width: auto;
+    }
+    .site-header__nav .site-header__sub {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: calc(-1 * var(--s-3));
+      min-width: 210px;
+      flex-direction: column;
+      gap: 0;
+      padding: var(--s-2) var(--s-3);
+      background: var(--c-cream);
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-btn);
+      box-shadow: var(--sh-mid);
+    }
+    .site-header__group:hover .site-header__sub,
+    .site-header__group:focus-within .site-header__sub {
+      display: flex;
+    }
+    .site-header__sub .site-header__nav-link {
+      display: block;
+      white-space: nowrap;
     }
     .site-header__nav-link {
       display: inline;

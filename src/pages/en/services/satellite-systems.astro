@@ -1,0 +1,33 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import CTASection from '../../../components/CTASection.astro';
+---
+
+<Layout
+  title="Antenna and Satellite Systems · Focussan"
+  description="Manufacturing of offset satellite dishes, their mounting feet, LNB multipliers and various component parts."
+  locale="en"
+>
+  <section class="hero section">
+    <div class="container container--narrow">
+      <p class="hero__eyebrow">SERVICE 4</p>
+      <h1>Antenna and Satellite Systems</h1>
+      <p class="lead">Manufacturing of offset satellite dishes, their mounting feet, LNB multipliers and various component parts.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <!-- Ayrıntılı hizmet metni müşteriden gelecek -->
+      <p>We make our own cutting, spinning and bending dies, and develop our product and die designs with our in-house technical capabilities.</p>
+      <p><a class="btn btn--primary" href="/en/products">Our Products</a></p>
+    </div>
+  </section>
+
+  <CTASection locale="en" title="Would you like a quote?" description="Contact us about antenna and satellite systems." />
+</Layout>
+
+<style>
+  .hero { padding-top: var(--s-7); padding-bottom: var(--s-5); }
+  .hero__eyebrow { color: var(--c-accent-dark); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.16em; margin: 0 0 var(--s-3); }
+</style>

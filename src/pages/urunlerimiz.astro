@@ -1,42 +1,56 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Lightbox from '../components/Lightbox.astro';
+import { DISHES, TV_MOUNTS } from '../data/products';
 
 const videos = [
   { slug: 'focussan-tanitim', title: 'Tanıtım Filmi', portrait: false },
   { slug: 'focussan-edit2', title: 'Fabrika Turu', portrait: false },
 ];
+
+const name = (p: (typeof DISHES)[number]) => `${p.size} Çanak Anten · Bağlantı ${p.plate} cm`;
+const mountName = (p: (typeof TV_MOUNTS)[number]) => `${p.width} cm · ${p.type.tr} Sabit Aparat`;
 ---
 
 <Layout
-  title="Galeri · Focussan"
-  description="Focussan üretim tesisinden fotoğraflar ve videolar: elektrostatik toz boya hattı, fason montaj hattı ve VESA TV askı aparatı üretimi."
+  title="Ürünlerimiz · Focussan"
+  description="Focussan ürünleri: çanak antenler ve TV askı aparatları."
   locale="tr"
-  ogImage="/og/galeri.png"
 >
   <section class="hero section">
     <div class="container container--narrow">
-      <p class="hero__eyebrow">GALERİ</p>
-      <h1>Üretimden Kareler</h1>
-      <p class="lead">
-        Focussan tesisinden fotoğraflar ve videolar. Elektrostatik toz boya hattı, fason montaj hattı ve VESA TV askı aparatı üretiminden gerçek kareler.
-      </p>
+      <p class="hero__eyebrow">ÜRÜNLERİMİZ</p>
+      <h1>Ürünlerimiz</h1>
+      <p class="lead">Uydu sistemleri ve TV askı çözümlerimiz.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <h2 class="gallery-heading">Fotoğraflar</h2>
-      <figure class="gallery-single">
-        <img
-          src="/images/gallery/montaj-hatti.webp"
-          width="2528"
-          height="1686"
-          loading="lazy"
-          decoding="async"
-          alt="Focussan fason montaj hattı: ürün montajı, kalite kontrol, paketleme ve sevkiyat"
-        />
-      </figure>
+      <h2 class="gallery-heading">Uydu Sistemleri</h2>
+      <div class="gallery-masonry product-grid product-grid--pairs">
+        {DISHES.map((p) => (
+          <figure class="product-pair">
+            <img width="1200" height="1500" src={p.front} alt={`${name(p)} · ön görünüm`} loading="lazy" decoding="async" />
+            <img width="1200" height="1500" src={p.back} alt={`${name(p)} · arka görünüm`} loading="lazy" decoding="async" />
+            <figcaption>{name(p)}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="gallery-heading">TV Askı Çözümleri</h2>
+      <div class="gallery-masonry product-grid">
+        {TV_MOUNTS.map((p) => (
+          <figure>
+            <img width="1200" height="1500" src={p.src} alt={mountName(p)} loading="lazy" decoding="async" />
+            <figcaption>{mountName(p)}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -90,6 +104,13 @@ const videos = [
 </script>
 
 <style>
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s-4); }
+  .product-grid--pairs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+  .product-grid figure { margin: 0; background: var(--c-white); border: 1px solid var(--c-border); border-radius: var(--r-card); padding: var(--s-3); }
+  .product-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; }
+  .product-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); align-content: start; }
+  .product-grid figcaption { grid-column: 1 / -1; text-align: center; font-weight: 600; margin-top: var(--s-2); }
+
   .hero {
     padding-top: var(--s-7);
     padding-bottom: var(--s-5);
@@ -110,20 +131,6 @@ const videos = [
 
   .gallery-heading {
     margin: 0 0 var(--s-4);
-  }
-
-  /* ===== Single showcase photo ===== */
-  .gallery-single {
-    margin: 0 auto;
-    max-width: 1100px;
-  }
-  .gallery-single img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: var(--r-card);
-    box-shadow: var(--sh-soft);
-    background: var(--c-cream);
   }
 
   /* ===== Videos ===== */

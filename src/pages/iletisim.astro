@@ -79,6 +79,20 @@ const localBusinessSchema = {
     </div>
   </section>
 
+  <section class="section map">
+    <div class="container">
+      <h2>Konumumuz</h2>
+      <iframe
+        class="map__frame"
+        title="Focussan konumu haritada"
+        src={`https://maps.google.com/maps?q=${encodeURIComponent('Focussan Metal, Deliklikaya Mah. GünAlan Caddesi No: 23/1, Arnavutköy, İstanbul')}&z=15&output=embed`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
   <section class="section section--dark hours">
     <div class="container container--narrow text-center">
       <h2>Çalışma Saatleri</h2>
@@ -191,4 +205,6 @@ const localBusinessSchema = {
     color: var(--c-text-light-muted) !important;
     font-size: 0.95rem;
   }
+
+  .map__frame { display: block; width: 100%; height: 420px; border: 1px solid var(--c-border); border-radius: var(--r-card); }
 </style>

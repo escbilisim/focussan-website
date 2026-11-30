@@ -5,16 +5,16 @@ import CTASection from '../../components/CTASection.astro';
 
 <Layout
   title="Hizmetlerimiz · Focussan"
-  description="Focussan'ın üç ana hizmet kolu: 8 metreye kadar statik toz boya, VESA standardı TV askı aparatı üretimi ve fason montaj hattı."
+  description="Focussan'ın dört ana hizmet kolu: statik toz boya, VESA TV askı aparatı üretimi, anten ve uydu sistemleri ve fason montaj hattı."
   locale="tr"
   ogImage="/og/hizmetler.png"
 >
   <section class="hero section">
     <div class="container container--narrow">
       <p class="hero__eyebrow">HİZMETLER</p>
-      <h1>Üç Ana İş Kolumuz</h1>
+      <h1>Dört Ana İş Kolumuz</h1>
       <p class="lead">
-        Aynı tesiste, aynı kalite standardıyla yürüyen tamamlayıcı üç iş kolu: endüstriyel statik toz boya, kendi VESA TV askı aparatı üretimimiz ve müşteri ürünleri için fason montaj hattı.
+        Aynı tesiste, aynı kalite standardıyla yürüyen tamamlayıcı dört iş kolu: endüstriyel statik toz boya, kendi VESA TV askı aparatı üretimimiz, uydu ve anten sistemleri ve müşteri ürünleri için fason montaj hattı.
       </p>
     </div>
   </section>
@@ -66,6 +66,20 @@ import CTASection from '../../components/CTASection.astro';
           </ul>
           <span class="service-card__action">Detaya git →</span>
         </a>
+        <a href="/hizmetler/anten-uydu-sistemleri" class="service-card">
+          <p class="service-card__tag">HİZMET 4</p>
+          <h2>Anten ve Uydu Sistemleri</h2>
+          <p>
+            Offset uydu antenleri, bu antenlere ait ayak bağlantıları, LNB çoğaltıcıları ve çeşitli yan sanayi parçalarının üretimi.
+          </p>
+          <ul>
+            <li>Offset uydu antenleri</li>
+            <li>Anten ayak bağlantıları</li>
+            <li>LNB çoğaltıcıları</li>
+            <li>Kesme, sıvama ve bükme kalıpları kendi bünyemizde</li>
+          </ul>
+          <span class="service-card__action">Detaya git →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -94,9 +108,6 @@ import CTASection from '../../components/CTASection.astro';
   }
   @media (min-width: 700px) {
     .services-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (min-width: 1000px) {
-    .services-grid { grid-template-columns: repeat(3, 1fr); }
   }
 
   .service-card {

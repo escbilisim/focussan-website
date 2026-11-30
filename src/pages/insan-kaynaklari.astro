@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { CONTACT } from '../data/site';
+---
+
+<Layout
+  title="İnsan Kaynakları · Focussan"
+  description="Focussan insan kaynakları ve iş başvurusu."
+  locale="tr"
+>
+  <section class="hero section">
+    <div class="container container--narrow">
+      <p class="hero__eyebrow">KURUMSAL</p>
+      <h1>İnsan Kaynakları</h1>
+      <p class="lead">Ekibimize katılmak isteyen adayların başvurularını bekliyoruz.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <h2>İş Başvurusu</h2>
+      <ul>
+        <li>Ad soyad ve iletişim bilgileriniz</li>
+        <li>Çalışmak istediğiniz alan</li>
+        <li>Özgeçmişiniz (CV)</li>
+      </ul>
+      <p>
+        <a class="btn btn--primary" href={`mailto:${CONTACT.email}?subject=%C4%B0%C5%9F%20Ba%C5%9Fvurusu`}>E-posta ile başvur</a>
+      </p>
+      <p>Sorularınız için WhatsApp: <a href={CONTACT.whatsappHref} target="_blank" rel="noopener">{CONTACT.whatsapp}</a></p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero { padding-top: var(--s-7); padding-bottom: var(--s-5); }
+  .hero__eyebrow { color: var(--c-accent-dark); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.16em; margin: 0 0 var(--s-3); }
+</style>

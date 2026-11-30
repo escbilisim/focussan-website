@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { CONTACT } from '../../data/site';
+---
+
+<Layout
+  title="Customer Relations · Focussan"
+  description="Customer relations at Focussan: send us your suggestions and complaints."
+  locale="en"
+>
+  <section class="hero section">
+    <div class="container container--narrow">
+      <p class="hero__eyebrow">CORPORATE</p>
+      <h1>Customer Relations</h1>
+      <p class="lead">Send us your suggestions and complaints about our products and services.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <h2>Suggestions and Complaints</h2>
+      <ul>
+        <li>Your name and contact details</li>
+        <li>Subject and message</li>
+        <li>Photos or video, if any</li>
+      </ul>
+      <p>
+        <a class="btn btn--primary" href={`mailto:${CONTACT.email}?subject=Suggestion%20or%20Complaint`}>Send email</a>
+      </p>
+      <p>You can also message us on WhatsApp: <a href={CONTACT.whatsappHref} target="_blank" rel="noopener">{CONTACT.whatsapp}</a></p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero { padding-top: var(--s-7); padding-bottom: var(--s-5); }
+  .hero__eyebrow { color: var(--c-accent-dark); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.16em; margin: 0 0 var(--s-3); }
+</style>

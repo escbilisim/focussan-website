@@ -14,43 +14,30 @@ import CTASection from '../components/CTASection.astro';
       <p class="hero__eyebrow">HAKKIMIZDA</p>
       <h1>Focussan Metal Sanayi</h1>
       <p class="lead">
-        İstanbul Arnavutköy DESB Organize Sanayi Bölgesi'nde, endüstriyel fason elektrostatik toz boya uygulamaları ve VESA standardı TV askı aparatı üretimi yapan yerli üreticiyiz.
+        İstanbul Arnavutköy DESB Organize Sanayi Bölgesi'nde, endüstriyel fason elektrostatik toz boya uygulamaları ve VESA standardı TV askı aparatı ile anten ve uydu sistemleri üretimi yapan yerli üreticiyiz.
       </p>
-    </div>
-  </section>
-
-  <section class="team-photo">
-    <div class="container">
-      <figure>
-        <picture>
-          <source
-            type="image/webp"
-            srcset="/images/team-800.webp 800w, /images/team-1600.webp 1600w"
-            sizes="(min-width: 940px) 900px, 100vw"
-          />
-          <img
-            src="/images/team-1600.jpg"
-            srcset="/images/team-800.jpg 800w, /images/team-1600.jpg 1600w"
-            sizes="(min-width: 940px) 900px, 100vw"
-            width="1600"
-            height="936"
-            alt="Focussan ekibi, DESB OSB Arnavutköy tesisi önünde grup fotoğrafı"
-            loading="eager"
-            decoding="async"
-          />
-        </picture>
-        <figcaption>Focussan ekibi · DESB OSB Arnavutköy tesisi</figcaption>
-      </figure>
     </div>
   </section>
 
   <section class="section about-intro">
     <div class="container container--narrow">
       <p>
-        Üç ana iş kolumuz var: <strong>statik toz boya</strong>, <strong>VESA TV askı aparatı üretimi</strong> ve <strong>fason montaj hattı</strong>. İlkinde endüstriyel müşterilere 8 metreye kadar parça boyunda elektrostatik kaplama uygulaması yapıyoruz. İkincisinde galvaniz çelik üzerine kendi boyamızla matt siyah TV askıları üretiyoruz. Üçüncüsünde toz boyadığımız parçaları müşterilerden gelen alt komponentlerle birleştirip, kalite kontrolden geçirip paketleyerek bitmiş ürün olarak sevk ediyoruz. Üç kol, aynı tesiste, aynı kalite standardıyla yürür.
+        Faaliyetlerimizi dört ana iş kolunda sürdürmekteyiz: <strong>statik toz boya</strong>, <strong>VESA TV askı aparatı üretimi</strong>, <strong>anten ve uydu sistemleri</strong> ile <strong>fason montaj hizmetleri</strong>.
       </p>
       <p>
-        DESB OSB lokasyonu bize iki avantaj sağlar: İstanbul Havalimanı ve TEM otoyolu yakınlığı ile <strong>hızlı sevkiyat</strong>, ve Türkiye'nin en büyük organize sanayi alanlarından birinde olmak nedeniyle <strong>tedarik zinciri kısalığı</strong>.
+        Statik toz boya faaliyetlerimiz kapsamında, endüstriyel müşterilerimize yönelik, 8 metreye kadar parça boyutlarında elektrostatik toz boya hizmeti sunmaktayız.
+      </p>
+      <p>
+        Anten ve uydu sistemleri alanında; offset uydu antenleri, bu antenlere ait ayak bağlantıları, LNB çoğaltıcıları ve çeşitli yan sanayi parçalarının üretimini gerçekleştirmekteyiz. Ayrıca üretim süreçlerimiz kapsamında kesme, sıvama ve bükme kalıplarını kendi bünyemizde üretmekte; ürün ve kalıp tasarımlarımızı kendi teknik altyapımızla geliştirmekteyiz.
+      </p>
+      <p>
+        Fason montaj hattımızda ise müşterilerimiz tarafından temin edilen bileşenleri, kendi üretimimiz olan parçalarla bir araya getirerek montaj, kalite kontrol ve paketleme süreçlerini tamamlamakta; nihai ürünleri sevkiyata hazır şekilde teslim etmekteyiz.
+      </p>
+      <p>
+        Dört ana faaliyet alanımızı aynı tesis bünyesinde, ortak kalite standartları ve bütünleşik üretim anlayışıyla yürütmekteyiz. Bu yapı sayesinde üretim süreçlerinde verimlilik, kalite kontrol ve operasyonel koordinasyonu bir arada sağlamaktayız.
+      </p>
+      <p>
+        DESB Organize Sanayi Bölgesi’ndeki konumumuz, İstanbul Havalimanı’na ve TEM Otoyolu’na yakınlığı sayesinde lojistik ve sevkiyat süreçlerimizde önemli avantajlar sunmaktadır. Türkiye’nin en büyük organize sanayi bölgelerinden birinde faaliyet göstermemiz ise güçlü tedarik ağına erişim ve tedarik süreçlerinde hız açısından işletmemize katkı sağlamaktadır.
       </p>
     </div>
   </section>
@@ -134,25 +121,6 @@ import CTASection from '../components/CTASection.astro';
 
   .about-intro p { font-size: 1.05rem; }
 
-  .team-photo { padding: 0 0 var(--s-5); }
-  .team-photo figure {
-    margin: 0 auto;
-    max-width: 900px;
-  }
-  .team-photo picture,
-  .team-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--r-card);
-    overflow: hidden;
-  }
-  .team-photo figcaption {
-    margin-top: 0.3rem;
-    font-size: 0.85rem;
-    color: var(--c-text-muted);
-    text-align: center;
-  }
 
   .values__grid {
     display: grid;

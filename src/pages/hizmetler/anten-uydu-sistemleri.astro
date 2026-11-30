@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CTASection from '../../components/CTASection.astro';
+---
+
+<Layout
+  title="Anten ve Uydu Sistemleri · Focussan"
+  description="Offset uydu antenleri, bu antenlere ait ayak bağlantıları, LNB çoğaltıcıları ve çeşitli yan sanayi parçalarının üretimi."
+  locale="tr"
+>
+  <section class="hero section">
+    <div class="container container--narrow">
+      <p class="hero__eyebrow">HİZMET 4</p>
+      <h1>Anten ve Uydu Sistemleri</h1>
+      <p class="lead">Offset uydu antenleri, bu antenlere ait ayak bağlantıları, LNB çoğaltıcıları ve çeşitli yan sanayi parçalarının üretimi.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <!-- Ayrıntılı hizmet metni müşteriden gelecek -->
+      <p>Üretim süreçlerimiz kapsamında kesme, sıvama ve bükme kalıplarını kendi bünyemizde üretmekte; ürün ve kalıp tasarımlarımızı kendi teknik altyapımızla geliştirmekteyiz.</p>
+      <p><a class="btn btn--primary" href="/urunlerimiz">Ürünlerimiz</a></p>
+    </div>
+  </section>
+
+  <CTASection locale="tr" title="Teklif almak ister misiniz?" description="Anten ve uydu sistemleri talebiniz için bize ulaşın." />
+</Layout>
+
+<style>
+  .hero { padding-top: var(--s-7); padding-bottom: var(--s-5); }
+  .hero__eyebrow { color: var(--c-accent-dark); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.16em; margin: 0 0 var(--s-3); }
+</style>

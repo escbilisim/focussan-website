@@ -22,6 +22,12 @@ const services = [
     title: 'Contract Assembly Line',
     body: 'We combine the parts we coat with the components you supply, run quality control, and package the finished product. Single supplier, single logistics loop, single QC checkpoint.',
   },
+  {
+    href: '/en/services/satellite-systems',
+    tag: 'SERVICE 4',
+    title: 'Antenna & Satellite Systems',
+    body: 'Manufacturing of offset satellite dishes, their mounting feet, LNB multipliers and various component parts.',
+  },
 ];
 
 const reasons = [
@@ -111,8 +117,8 @@ const miniFaqs = [
     <div class="container">
       <div class="home-blockhead">
         <p class="home-blockhead__eyebrow">OUR SERVICES</p>
-        <h2>Three complementary lines of business</h2>
-        <p class="home-blockhead__lead">Same facility, same quality standard, three lines running side by side: coating, our own product, contract assembly.</p>
+        <h2>Four complementary lines of business</h2>
+        <p class="home-blockhead__lead">Same facility, same quality standard, four lines running side by side: coating, TV mounts, antenna and satellite systems, contract assembly.</p>
       </div>
 
       <div class="home-services">
@@ -369,7 +375,7 @@ const miniFaqs = [
   }
   @media (min-width: 1000px) {
     .home-services {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
   }
   .home-service-card {
