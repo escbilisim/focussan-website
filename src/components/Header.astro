@@ -268,6 +268,18 @@ const langLabel = locale === 'tr' ? 'EN' : 'TR';
       flex-direction: row;
       gap: var(--s-4);
     }
+    /* Üst seviye öğeler (bağlantı ve "Kurumsal" düğmesi) aynı hizada dursun */
+    .site-header__nav > ul {
+      align-items: center;
+    }
+    .site-header__nav > ul > li {
+      display: flex;
+      align-items: center;
+    }
+    .site-header__nav > ul > li > .site-header__nav-link {
+      display: inline-block;
+      line-height: 1.5;
+    }
     .site-header__group {
       position: relative;
     }
