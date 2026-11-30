@@ -1,38 +1,32 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { CONTACT } from '../../data/site';
+import RequestForm from '../../components/RequestForm.astro';
 ---
 
 <Layout
   title="Customer Relations · Focussan"
-  description="Customer relations at Focussan: send us your suggestions and complaints."
+  description="Customer relations at Focussan: suggestion and complaint form."
   locale="en"
 >
   <section class="hero section">
     <div class="container container--narrow">
       <p class="hero__eyebrow">CORPORATE</p>
       <h1>Customer Relations</h1>
-      <p class="lead">Send us your suggestions and complaints about our products and services.</p>
+      <p>Customer satisfaction is a priority for Focussan. We aim to understand your needs, offer the right solution and improve the quality of our products and services with your feedback.</p>
+      <p>We value open communication and long-term business relationships built on trust. You can send us your suggestions and complaints about our products and services with the form below, and add a photo or video to help us understand.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container container--narrow">
-      <h2>Suggestions and Complaints</h2>
-      <ul>
-        <li>Your name and contact details</li>
-        <li>Subject and message</li>
-        <li>Photos or video, if any</li>
-      </ul>
-      <p>
-        <a class="btn btn--primary" href={`mailto:${CONTACT.email}?subject=Suggestion%20or%20Complaint`}>Send email</a>
-      </p>
-      <p>You can also message us on WhatsApp: <a href={CONTACT.whatsappHref} target="_blank" rel="noopener">{CONTACT.whatsapp}</a></p>
+      <h2 class="form-title">Send Us Your Suggestions and Complaints</h2>
+      <RequestForm locale="en" kind="crm" />
     </div>
   </section>
 </Layout>
 
 <style>
-  .hero { padding-top: var(--s-7); padding-bottom: var(--s-5); }
+  .hero { padding-top: var(--s-7); padding-bottom: var(--s-4); }
   .hero__eyebrow { color: var(--c-accent-dark); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.16em; margin: 0 0 var(--s-3); }
+  .form-title { text-align: center; margin-bottom: var(--s-5); }
 </style>

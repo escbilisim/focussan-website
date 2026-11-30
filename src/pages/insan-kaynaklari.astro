@@ -1,38 +1,33 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { CONTACT } from '../data/site';
+import RequestForm from '../components/RequestForm.astro';
 ---
 
 <Layout
   title="İnsan Kaynakları · Focussan"
-  description="Focussan insan kaynakları ve iş başvurusu."
+  description="Focussan insan kaynakları ve online iş başvuru formu."
   locale="tr"
 >
   <section class="hero section">
     <div class="container container--narrow">
       <p class="hero__eyebrow">KURUMSAL</p>
       <h1>İnsan Kaynakları</h1>
-      <p class="lead">Ekibimize katılmak isteyen adayların başvurularını bekliyoruz.</p>
+      <p>Focussan olarak müşterilerimizin beklentilerini kaliteli üretim ve iyi hizmetle karşılamayı, çalışma biçimimizi de sürekli geliştirmeyi hedefliyoruz.</p>
+      <p>Ekip arkadaşlarımızdan işini sahiplenmesini, sorumluluk almasını ve takım çalışmasına yatkın olmasını bekliyoruz. Kaynakları verimli kullanmak, insana, topluma ve çevreye saygılı davranmak bizim için önemlidir.</p>
+      <p>Kendini geliştirmeye açık çalışma arkadaşları arıyoruz. Focussan ekibine katılmak isterseniz aşağıdaki formla iş başvurusu yapabilirsiniz.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container container--narrow">
-      <h2>İş Başvurusu</h2>
-      <ul>
-        <li>Ad soyad ve iletişim bilgileriniz</li>
-        <li>Çalışmak istediğiniz alan</li>
-        <li>Özgeçmişiniz (CV)</li>
-      </ul>
-      <p>
-        <a class="btn btn--primary" href={`mailto:${CONTACT.email}?subject=%C4%B0%C5%9F%20Ba%C5%9Fvurusu`}>E-posta ile başvur</a>
-      </p>
-      <p>Sorularınız için WhatsApp: <a href={CONTACT.whatsappHref} target="_blank" rel="noopener">{CONTACT.whatsapp}</a></p>
+      <h2 class="form-title">İş Başvuru Formu</h2>
+      <RequestForm locale="tr" kind="hr" />
     </div>
   </section>
 </Layout>
 
 <style>
-  .hero { padding-top: var(--s-7); padding-bottom: var(--s-5); }
+  .hero { padding-top: var(--s-7); padding-bottom: var(--s-4); }
   .hero__eyebrow { color: var(--c-accent-dark); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.16em; margin: 0 0 var(--s-3); }
+  .form-title { text-align: center; margin-bottom: var(--s-5); }
 </style>

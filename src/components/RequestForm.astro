@@ -1,0 +1,151 @@
+---
+import { getRoutes, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  kind: 'hr' | 'crm';
+}
+
+const { locale, kind } = Astro.props;
+const tr = locale === 'tr';
+const r = getRoutes(locale);
+const L = (a: string, b: string) => (tr ? a : b);
+const education = tr
+  ? ['İlköğretim', 'Ortaöğretim', 'Lise', 'Ön Lisans', 'Lisans', 'Yüksek Lisans', 'Doktora']
+  : ['Primary school', 'Secondary school', 'High school', 'Associate degree', 'Bachelor’s degree', 'Master’s degree', 'Doctorate'];
+const levels = tr ? ['Çok Kötü', 'Kötü', 'Orta', 'İyi', 'Çok İyi'] : ['Very poor', 'Poor', 'Fair', 'Good', 'Very good'];
+---
+
+<form class="rform" action="/api/form" method="post" enctype="multipart/form-data"
+  data-sending={L('Gönderiliyor…', 'Sending…')}
+  data-ok={L('Teşekkürler, mesajınız iletildi.', 'Thank you, your message has been sent.')}
+  data-off={L('Form henüz etkin değil. Lütfen e-posta veya telefonla ulaşın.', 'This form is not active yet. Please contact us by email or phone.')}
+  data-big={L('Dosyaların toplam boyutu en fazla 10 MB olabilir.', 'Files can be at most 10 MB in total.')}
+  data-fail={L('Gönderilemedi. Alanları kontrol edin ya da e-posta veya telefonla ulaşın.', 'Could not send. Check the fields, or contact us by email or phone.')}
+>
+  <input type="hidden" name="kind" value={kind} />
+  <input type="hidden" name="lang" value={locale} />
+  <input class="rform__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <label class="rform__full">{L('Ad Soyad', 'Full Name')} *<input name="ad" required maxlength="120" autocomplete="name" /></label>
+  <label>{L('Telefon', 'Phone')}{kind === 'hr' && ' *'}<input name="telefon" type="tel" required={kind === 'hr'} maxlength="40" autocomplete="tel" /></label>
+  <label>{L('E-posta', 'Email')}<input name="eposta" type="email" maxlength="120" autocomplete="email" /></label>
+
+  {kind === 'hr' ? (
+    <Fragment>
+      <label class="rform__full">{L('Uyruk', 'Nationality')} *
+        <select name="uyruk" required>
+          <option value="">…</option>
+          <option value="TC">{L('TC Vatandaşı', 'Turkish citizen')}</option>
+          <option value="Diger">{L('Diğer', 'Other')}</option>
+        </select>
+      </label>
+      <label class="rform__full" data-country hidden>{L('Vatandaşı olduğunuz ülke', 'Country of citizenship')}<input name="ulke" maxlength="80" /></label>
+      <label class="rform__full">{L('Adres', 'Address')} *<input name="adres" required maxlength="300" autocomplete="street-address" /></label>
+      <label>{L('Cinsiyet', 'Gender')} *
+        <select name="cinsiyet" required>
+          <option value="">…</option>
+          <option value="Erkek">{L('Erkek', 'Male')}</option>
+          <option value="Kadın">{L('Kadın', 'Female')}</option>
+        </select>
+      </label>
+      <label>{L('Doğum Tarihi', 'Date of Birth')} *<input name="dogum_tarihi" type="date" required /></label>
+      <label>{L('Doğum Yeri', 'Place of Birth')} *<input name="dogum_yeri" required maxlength="80" /></label>
+      <label>{L('Ehliyet', 'Driving Licence')}<input name="ehliyet" maxlength="80" /></label>
+      <label>{L('Askerlik Durumu', 'Military Service Status')}<input name="askerlik" maxlength="80" /></label>
+      <label>{L('Öğrenim Durumu', 'Education')}
+        <select name="ogrenim">
+          <option value="">…</option>
+          {education.map((e) => <option>{e}</option>)}
+        </select>
+      </label>
+      <label class="rform__full">{L('Çalışmak istediğiniz alan', 'Area you would like to work in')}<input name="alan" maxlength="120" /></label>
+      <label class="rform__full">{L('Kendinizden bahsedin', 'Tell us about yourself')}<textarea name="mesaj" rows="5" maxlength="4000"></textarea></label>
+      <label class="rform__full">{L('Fotoğraf', 'Photo')}<input name="foto" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+    </Fragment>
+  ) : (
+    <Fragment>
+      <label class="rform__full">{L('Konu Başlığı', 'Subject')}<input name="konu" maxlength="150" /></label>
+      <label class="rform__full">{L('Mesaj', 'Message')} *<textarea name="mesaj" rows="5" required maxlength="4000"></textarea></label>
+      <label class="rform__full">{L('Ne derecede memnunsunuz?', 'How satisfied are you?')}
+        <span class="rform__range">
+          <input name="memnuniyet" type="range" min="1" max="5" value="5" data-levels={levels.join('|')} />
+          <output>{levels[4]}</output>
+        </span>
+      </label>
+      <label>{L('Video', 'Video')}<input name="video" type="file" accept="video/mp4,video/quicktime,video/webm" /></label>
+      <label>{L('Fotoğraf', 'Photo')}<input name="foto" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+    </Fragment>
+  )}
+
+  <p class="rform__full rform__hint">{L('* zorunlu alan. Dosyalar toplam en fazla 10 MB.', '* required. Files up to 10 MB in total.')}</p>
+  <label class="rform__full rform__check">
+    <input type="checkbox" name="kvkk" value="evet" required />
+    <span><a href={r.privacy} target="_blank">{L('KVKK Aydınlatma Metni', 'Privacy Notice')}</a>{L('’ni okudum.', ' – I have read it.')}</span>
+  </label>
+  <div class="rform__full">
+    <button class="btn btn--primary" type="submit">{L('Gönder', 'Send')}</button>
+    <p class="rform__status" role="status" aria-live="polite"></p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.rform').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('.rform__status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const nation = form.querySelector<HTMLSelectElement>('select[name="uyruk"]');
+    const country = form.querySelector<HTMLElement>('[data-country]');
+    nation?.addEventListener('change', () => {
+      if (country) country.hidden = nation.value !== 'Diger';
+    });
+    const range = form.querySelector<HTMLInputElement>('input[type="range"]');
+    range?.addEventListener('input', () => {
+      form.querySelector('output')!.textContent = range.dataset.levels!.split('|')[Number(range.value) - 1];
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const files = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="file"]'));
+      const size = files.reduce((n, f) => n + (f.files?.[0]?.size ?? 0), 0);
+      if (size > 10 * 1024 * 1024) {
+        status.textContent = form.dataset.big!;
+        return;
+      }
+      button.disabled = true;
+      status.textContent = form.dataset.sending!;
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        if (res.ok) {
+          form.reset();
+          status.textContent = form.dataset.ok!;
+        } else {
+          status.textContent = res.status === 503 ? form.dataset.off! : form.dataset.fail!;
+        }
+      } catch {
+        status.textContent = form.dataset.fail!;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .rform { display: grid; grid-template-columns: 1fr; gap: var(--s-3); }
+  @media (min-width: 600px) {
+    .rform { grid-template-columns: 1fr 1fr; }
+    .rform__full { grid-column: 1 / -1; }
+  }
+  .rform label { display: flex; flex-direction: column; gap: var(--s-1); font-weight: 600; font-size: 0.95rem; min-width: 0; }
+  .rform label[hidden] { display: none; }
+  .rform input:not([type='checkbox']):not([type='range']), .rform select, .rform textarea {
+    width: 100%; font: inherit; font-weight: 400; color: var(--c-text); background: var(--c-white);
+    border: 1px solid var(--c-border-strong); border-radius: var(--r-input); padding: 0.7rem 0.8rem;
+  }
+  .rform__range { display: flex; align-items: center; gap: var(--s-3); }
+  .rform__range input { flex: 1; accent-color: var(--c-accent); }
+  .rform__range output { min-width: 6rem; }
+  .rform label.rform__check { flex-direction: row; align-items: flex-start; gap: var(--s-2); font-weight: 400; }
+  .rform__hint { margin: 0; font-size: 0.85rem; color: var(--c-text-muted); }
+  .rform__status { margin: var(--s-2) 0 0; font-weight: 600; }
+  .rform__trap { position: absolute; left: -9999px; }
+</style>
