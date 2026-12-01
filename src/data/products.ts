@@ -15,7 +15,6 @@ export const DISHES = [
   { size: '120', plate: '30 × 30', front: '/images/urunler/canak-1202-on.webp', back: '/images/urunler/canak-1202-arka.webp' },
 ];
 
-// DİKKAT: 65 cm geniş modelin görselindeki "Kol Boyu 26cm / Kalınlık 44mm" yazısı müşteriye doğrulatılacak.
 export const TV_MOUNTS = [
   { width: 27, type: { tr: 'Dar', en: 'Narrow' }, src: '/images/urunler/aparat-dar-27.webp' },
   { width: 40, type: { tr: 'Dar', en: 'Narrow' }, src: '/images/urunler/aparat-dar-40.webp' },
@@ -23,7 +22,7 @@ export const TV_MOUNTS = [
   { width: 65, type: { tr: 'Dar', en: 'Narrow' }, src: '/images/urunler/aparat-dar-65.webp' },
   { width: 70, type: { tr: 'Dar', en: 'Narrow' }, src: '/images/urunler/aparat-dar-70.webp' },
   { width: 45, type: { tr: 'Geniş', en: 'Wide' }, src: '/images/urunler/aparat-genis-45.webp' },
-  { width: 65, type: { tr: 'Geniş', en: 'Wide' }, src: '/images/urunler/aparat-genis-65.webp' },
+  { width: 65, type: { tr: 'Geniş', en: 'Wide' }, src: '/images/urunler/aparat-genis-65-v2.webp' },
   { width: 75, type: { tr: 'Geniş', en: 'Wide' }, src: '/images/urunler/aparat-genis-75.webp' },
   { width: 80, type: { tr: 'Geniş', en: 'Wide' }, src: '/images/urunler/aparat-genis-80.webp' },
   { width: 100, type: { tr: 'Geniş', en: 'Wide' }, src: '/images/urunler/aparat-genis-100.webp' },
