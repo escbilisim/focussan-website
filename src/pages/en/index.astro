@@ -77,14 +77,26 @@ const miniFaqs = [
   <section class="home-hero">
     <div class="home-hero__bg">
       <img
-        src="/images/home-hero-1600.webp"
-        srcset="/images/home-hero-960.webp 960w, /images/home-hero-1600.webp 1600w, /images/home-hero.webp 2752w"
+        class="home-hero__slide"
+        src="/images/hero-boya-kabin-1600.webp"
+        srcset="/images/hero-boya-kabin-960.webp 960w, /images/hero-boya-kabin-1600.webp 1600w"
         sizes="100vw"
         alt="Electrostatic powder coating in the Focussan spray booth"
-        width="2752"
-        height="1536"
+        width="1600"
+        height="900"
         loading="eager"
         fetchpriority="high"
+      />
+      <img
+        class="home-hero__slide home-hero__slide--2"
+        src="/images/hero-boya-tabanca-1600.webp"
+        srcset="/images/hero-boya-tabanca-960.webp 960w, /images/hero-boya-tabanca-1600.webp 1600w"
+        sizes="100vw"
+        alt="Powder coating a metal panel with a spray gun"
+        width="1600"
+        height="724"
+        loading="eager"
+        decoding="async"
       />
     </div>
     <div class="container home-hero__container">
@@ -241,9 +253,25 @@ const miniFaqs = [
     z-index: 0;
   }
   .home-hero__bg img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 30% center;
+  }
+  /* İki fotoğraf arasında yavaş geçiş (yaklaşık 7 sn'de bir) */
+  .home-hero__slide--2 {
+    opacity: 0;
+    animation: home-hero-fade 14s ease-in-out infinite;
+  }
+  @keyframes home-hero-fade {
+    0%, 42% { opacity: 0; }
+    50%, 92% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero__slide--2 { animation: none; opacity: 0; }
   }
   .home-hero__bg::after {
     content: '';
