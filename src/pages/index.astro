@@ -634,7 +634,7 @@ const miniFaqs = [
 
   /* ===== Mobile tuning ===== */
   @media (max-width: 600px) {
-    /* Telefonda fotoğraf üstte şerit olarak görünsün, kart altına binsin */
+    /* Telefonda fotoğraf üstte şerit olarak görünsün, kart altında ayrı dursun */
     .home-hero {
       display: block;
       min-height: 0;
@@ -649,7 +649,7 @@ const miniFaqs = [
       background: linear-gradient(180deg, rgba(6, 15, 24, 0) 55%, rgba(6, 15, 24, 0.35) 100%);
     }
     .home-hero__card {
-      margin-top: -40px;
+      margin-top: var(--s-4);
       padding: var(--s-5) var(--s-4);
       background: rgba(247, 244, 237, 0.96);
     }
