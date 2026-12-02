@@ -99,18 +99,6 @@ const miniFaqs = [
         decoding="async"
       />
     </div>
-    <div class="container home-hero__container">
-      <div class="home-hero__card">
-        <p class="home-hero__eyebrow">FOCUSSAN</p>
-        <h1>Industrial Powder Coating &amp; Metal Solutions</h1>
-        <p class="home-hero__lead">
-          Domestic manufacturer based at DESB OSB, Arnavutköy, Istanbul. Subcontract electrostatic powder coating for parts up to 8 metres, plus VESA-compliant TV mounting brackets.
-        </p>
-        <div class="home-hero__cta">
-          <a href={CONTACT.whatsappHref} class="btn btn--primary" target="_blank" rel="noopener">Get a Quote</a>
-        </div>
-      </div>
-    </div>
   </section>
 
   <section class="home-trust">
@@ -122,6 +110,19 @@ const miniFaqs = [
         <li><strong>VESA</strong><span>Compliant TV mounts</span></li>
         <li><strong>DESB OSB</strong><span>Istanbul Arnavutköy</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="home-intro">
+    <div class="container home-intro__inner">
+      <p class="home-intro__eyebrow">FOCUSSAN</p>
+      <h1>Industrial Powder Coating &amp; Metal Solutions</h1>
+      <p class="home-intro__lead">
+        Domestic manufacturer based at DESB OSB, Arnavutköy, Istanbul. Subcontract electrostatic powder coating for parts up to 8 metres, plus VESA-compliant TV mounting brackets.
+      </p>
+      <div class="home-intro__cta">
+        <a href={CONTACT.whatsappHref} class="btn btn--primary" target="_blank" rel="noopener">Get a Quote</a>
+      </div>
     </div>
   </section>
 
@@ -238,14 +239,11 @@ const miniFaqs = [
 </script>
 
 <style>
-  /* ===== Hero (background image + content card) ===== */
+  /* ===== Hero (yalnızca fotoğraf slaytı) ===== */
   .home-hero {
     position: relative;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    min-height: 580px;
-    padding: var(--s-7) 0;
+    height: clamp(320px, 42vw, 620px);
   }
   .home-hero__bg {
     position: absolute;
@@ -273,44 +271,31 @@ const miniFaqs = [
   @media (prefers-reduced-motion: reduce) {
     .home-hero__slide--2 { animation: none; opacity: 0; }
   }
-  .home-hero__bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(6, 15, 24, 0.55) 0%, rgba(6, 15, 24, 0.25) 60%, rgba(6, 15, 24, 0.55) 100%);
+
+  /* ===== Tanıtım metni (hizmetlerin hemen üstünde) ===== */
+  .home-intro {
+    padding: var(--s-7) 0 0;
   }
-  .home-hero__container {
-    position: relative;
-    z-index: 1;
-  }
-  .home-hero__card {
-    background: rgba(247, 244, 237, 0.72);
-    -webkit-backdrop-filter: blur(14px) saturate(120%);
-    backdrop-filter: blur(14px) saturate(120%);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: var(--r-lg);
-    padding: var(--s-6) var(--s-5);
-    box-shadow: 0 12px 40px rgba(6, 15, 24, 0.25);
+  .home-intro__inner {
+    max-width: 760px;
     text-align: center;
-    max-width: 640px;
-    margin: 0 0 0 auto;
   }
-  .home-hero__card h1 {
+  .home-intro h1 {
     margin: 0 0 var(--s-3);
   }
-  .home-hero__eyebrow {
+  .home-intro__eyebrow {
     color: var(--c-accent-dark);
     font-weight: 700;
     font-size: 0.85rem;
     letter-spacing: 0.16em;
     margin: 0 0 var(--s-3);
   }
-  .home-hero__lead {
+  .home-intro__lead {
     color: var(--c-text-muted);
     font-size: 1.125rem;
     margin: 0 0 var(--s-4);
   }
-  .home-hero__cta {
+  .home-intro__cta {
     display: flex;
     gap: var(--s-3);
     justify-content: center;
@@ -634,24 +619,11 @@ const miniFaqs = [
 
   /* ===== Mobile tuning ===== */
   @media (max-width: 600px) {
-    /* Telefonda fotoğraf üstte şerit olarak görünsün, kart altında ayrı dursun */
     .home-hero {
-      display: block;
-      min-height: 0;
-      padding: 0 0 var(--s-5);
-    }
-    .home-hero__bg {
-      position: relative;
-      inset: auto;
       height: 260px;
     }
-    .home-hero__bg::after {
-      background: linear-gradient(180deg, rgba(6, 15, 24, 0) 55%, rgba(6, 15, 24, 0.35) 100%);
-    }
-    .home-hero__card {
-      margin-top: var(--s-4);
-      padding: var(--s-5) var(--s-4);
-      background: rgba(247, 244, 237, 0.96);
+    .home-intro {
+      padding-top: var(--s-6);
     }
   }
 </style>
